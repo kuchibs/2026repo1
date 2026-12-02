@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f2f5ff">
+  <title>Sarvani - Profile</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --page-bg: #eef2ff;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --muted: #64748b;
+      --accent: #7557d8;
+      --accent-hover: #6043c2;
+      --shadow: 0 20px 50px rgb(79 70 229 / 16%);
+    }
+
+    [data-theme="dark"] {
+      color-scheme: dark;
+      --page-bg: #111827;
+      --card-bg: #1f2937;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #a78bfa;
+      --accent-hover: #c4b5fd;
+      --shadow: 0 20px 50px rgb(0 0 0 / 38%);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+      background: var(--page-bg);
+      color: var(--text);
+      font-family: Inter, "Trebuchet MS", sans-serif;
+      transition: background-color 250ms ease, color 250ms ease;
+    }
+
+    .profile-card {
+      position: relative;
+      width: min(100%, 24rem);
+      padding: 2rem;
+      border: 1px solid rgb(148 163 184 / 18%);
+      border-radius: 1.5rem;
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: background-color 250ms ease, box-shadow 250ms ease;
+    }
+
+    .theme-toggle {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 2.75rem;
+      height: 2.75rem;
+      border: 0;
+      border-radius: 50%;
+      background: var(--page-bg);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: transform 180ms ease, background-color 250ms ease;
+    }
+
+    .theme-toggle:hover {
+      transform: rotate(8deg);
+    }
+
+    .theme-toggle:focus-visible,
+    .social-link:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .avatar {
+      width: 7rem;
+      height: 7rem;
+      margin: 0 auto 1rem;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fb7185, #7557d8);
+      color: #ffffff;
+      font-size: 2.75rem;
+      font-weight: 800;
+      box-shadow: 0 10px 24px rgb(117 87 216 / 24%);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(1.75rem, 8vw, 2.25rem);
+    }
+
+    .bio {
+      margin: 0.75rem 0 1.5rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .social-link {
+      min-width: 6.5rem;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      transition: background-color 180ms ease, transform 180ms ease;
+    }
+
+    .social-link:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 28rem) {
+      .profile-card {
+        padding: 1.5rem 1rem;
+      }
+
+      .social-links {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <article class="profile-card" aria-labelledby="profile-name">
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span aria-hidden="true">☾</span>
+      </button>
+
+      <div class="avatar" aria-hidden="true">S</div>
+      <h1 id="profile-name">Sarvani</h1>
+      <p class="bio">
+        I enjoy creating colorful, accessible experiences for the people around me.
+      </p>
+
+      <nav aria-label="Contact and social links">
+        <ul class="social-links">
+          <li>
+            <a class="social-link" href="https://github.com/" aria-label="Visit Sarvani's GitHub profile">
+              <span aria-hidden="true">GH</span>
+              <span>GitHub</span>
+            </a>
+          </li>
+          <li>
+            <a class="social-link" href="https://www.linkedin.com/" aria-label="Visit Sarvani's LinkedIn profile">
+              <span aria-hidden="true">in</span>
+              <span>LinkedIn</span>
+            </a>
+          </li>
+          <li>
+            <a class="social-link" href="https://www.instagram.com/" aria-label="Visit Sarvani's Instagram profile">
+              <span aria-hidden="true">IG</span>
+              <span>Instagram</span>
+            </a>
+          </li>
+          <li>
+            <a class="social-link" href="mailto:name@example.com">Contact me</a>
+          </li>
+        </ul>
+      </nav>
+    </article>
+  </main>
+
+  <script>
+    const themeToggle = document.getElementById("theme-toggle");
+    const themeIcon = themeToggle.querySelector("span");
+
+    function applyTheme(theme) {
+      document.documentElement.dataset.theme = theme;
+      const isDark = theme === "dark";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      themeIcon.textContent = isDark ? "☀" : "☾";
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", isDark ? "#111827" : "#eef2ff");
+    }
+
+    const savedTheme = localStorage.getItem("profile-theme");
+    const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    applyTheme(savedTheme || preferredTheme);
+
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      localStorage.setItem("profile-theme", nextTheme);
+      applyTheme(nextTheme);
+    });
+  </script>
+</body>
+</html>
